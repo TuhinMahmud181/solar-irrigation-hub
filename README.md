@@ -58,7 +58,7 @@ Each command is run from the `scripts` folder of its stage.
        COSTSET=v2 BUY_MULT=0.864124 python3 run_stage4.py --pump 30 --regime R1     # stored as p30_R1_b725
        COSTSET=v2 BUY_MULT=0.969491 python3 run_stage4.py --pump 30 --regime R1     # stored as p30_R1_b813 (assumed 8.13 BDT/kWh)
        COSTSET=v2 NO_COLD=1 python3 run_stage4.py --pump 30 --regime R2
-       COSTSET=v2 NO_COLD=1 python3 run_stage4.py --pump 18.5 --regime R0           # and 22, 37, 45 (Table 8)
+       COSTSET=v2 NO_COLD=1 python3 run_stage4.py --pump 18.5 --regime R0           # and 22, 37, 45 (Table 6)
        COSTSET=v2 NO_COLD=1 PEN_MULT=0.25 python3 run_stage4.py --pump 30 --regime R0   # and PEN_MULT=4 (Table 4)
        COSTSET=v2 python3 onoff_check.py p30_R0 RP 2001                              # on/off check, one year at a time
 
@@ -80,24 +80,26 @@ Each command is run from the `scripts` folder of its stage.
 
 ## Which script gives which result
 
+Numbers with an S are in the paper's supplementary material.
+
 | Paper item | Script and settings | Stored result |
 |---|---|---|
 | Fig. 1 | `stage6/scripts/fig_superstructure.py` | – |
-| Fig. 2, Fig. 3 | `stage1/scripts/run_stage1.py`; `stage6/scripts/fig3_colour.py` | `stage1/data/processed` |
-| Section 6.1 (single year) | `stage2/scripts/run_stage2.py`, `stage3/scripts/run_stage3.py` | `stage3/results/real_*` |
-| Table 3, Fig. 4, VSS and EVPI | `run_stage4.py --pump 30 --regime R0 --extras`; `stage4/scripts/figs4.py` | `stage4/results_v2/p30_R0_*` |
-| Figs 5 and 6 | `stage6/scripts/fig_r10.py` | `stage4/results_v2/p30_R0_*` |
+| Fig. S1, Fig. 2 | `stage1/scripts/run_stage1.py`; `stage6/scripts/fig3_colour.py` | `stage1/data/processed` |
+| Sections 6.1 and S5.1 (single year) | `stage2/scripts/run_stage2.py`, `stage3/scripts/run_stage3.py` | `stage3/results/real_*` |
+| Table 3, Fig. S2, VSS and EVPI | `run_stage4.py --pump 30 --regime R0 --extras`; `stage4/scripts/figs4.py` | `stage4/results_v2/p30_R0_*` |
+| Figs 3 and 4 | `stage6/scripts/fig_r10.py` | `stage4/results_v2/p30_R0_*` |
 | Table 4 | `run_stage4.py` with `PEN_MULT=0.25` and `4` | `p30_R0_pen*_nocold_*` |
-| Table 5 and Section 6.3 | `run_stage4.py` for R0, R1 (`BUY_MULT`) and R2; on/off check with `onoff_check.py` (`TLIM=240 HEUR=0.3`) | `p30_R0`, `p30_R1_b832`, `p30_R1_b813`, `p30_R1_b725`, `p30_R2_nocold`, `onoff/` |
-| Table 6 | `run5.py` with `FLEX=0`, `FIXED_LEVEL` | `stage5/results_v2/R0_base`, `R0_fixed20`, `R0_fixed`, `R1_b0.992_*` |
-| Table 7 | `run5.py` with `MILL_FEE_MULT`, `MILL_SUPPLY_MULT` | `R0_fee*`, `R0_sup*` |
-| Fig. 7 | `run5.py` with `BUY_MULT`, `CAP_MAX`; `stage6/scripts/fig7_r4.py` | `R1_b*_c*` |
-| Table 8 | `run_stage4.py --pump 18.5/22/30/37/45`; `onoff_check.py` | `stage4/results_v2/p*_R0_nocold_*`, `onoff/` |
-| Fig. 8, Section 6.7 | `run5.py --regime R2`; `onoff_round.py`, `onoff_power.py`; `stage5/scripts/figs5.py` | `R2_*`, `stage5/results_v2/onoff*` |
-| Cold room (Section 6.4) | `run5.py` with `COLD_FORCE`, `COLD_BAND` | `*_cold_pre`, `*_cold_nopre` |
-| Table 9 | `run5.py` with `PV_MULT`, `BAT_MULT`, `RATE`, `PUMP_ETA`, `OM_FRAC`, `CONN_MULT` | `R0_sens_*`, `R1_b0.992_conn*`, `R1_sens_adverse` |
-| Tables 10 and 11 | `pf_duals.py`, `rolling_horizon.py`, `rolling_summary_r8.py` | `stage6/rolling` |
-| Leap day and daily offset (Section 2.1) | `stage6/scripts/leap_check.py`, `daily_shift_check.py` | printed |
+| Table 5, Sections 6.3 and S5.3 | `run_stage4.py` for R0, R1 (`BUY_MULT`) and R2; on/off check with `onoff_check.py` (`TLIM=240 HEUR=0.3`) | `p30_R0`, `p30_R1_b832`, `p30_R1_b813`, `p30_R1_b725`, `p30_R2_nocold`, `onoff/` |
+| Table S2 | `run5.py` with `FLEX=0`, `FIXED_LEVEL` | `stage5/results_v2/R0_base`, `R0_fixed20`, `R0_fixed`, `R1_b0.992_*` |
+| Table S3 | `run5.py` with `MILL_FEE_MULT`, `MILL_SUPPLY_MULT` | `R0_fee*`, `R0_sup*` |
+| Fig. 5 | `run5.py` with `BUY_MULT`, `CAP_MAX`; `stage6/scripts/fig7_r4.py` | `R1_b*_c*` |
+| Table 6 | `run_stage4.py --pump 18.5/22/30/37/45`; `onoff_check.py` | `stage4/results_v2/p*_R0_nocold_*`, `onoff/` |
+| Fig. 6, Section 6.7 | `run5.py --regime R2`; `onoff_round.py`, `onoff_power.py`; `stage5/scripts/figs5.py` | `R2_*`, `stage5/results_v2/onoff*` |
+| Cold room (Sections 6.4 and S5.5) | `run5.py` with `COLD_FORCE`, `COLD_BAND` | `*_cold_pre`, `*_cold_nopre` |
+| Table S4 | `run5.py` with `PV_MULT`, `BAT_MULT`, `RATE`, `PUMP_ETA`, `OM_FRAC`, `CONN_MULT` | `R0_sens_*`, `R1_b0.992_conn*`, `R1_sens_adverse` |
+| Tables 7 and S5 | `pf_duals.py`, `rolling_horizon.py`, `rolling_summary_r8.py` | `stage6/rolling` |
+| Leap day and daily offset (Sections 2.1 and S1.1) | `stage6/scripts/leap_check.py`, `daily_shift_check.py` | printed |
 
 ## Data and acknowledgement
 
@@ -107,7 +109,7 @@ The weather data (hourly irradiance, temperature and wind; daily irradiance, tem
 
 The POWER project also asks to be told when its data are passed on to other researchers (larc-power-project@mail.nasa.gov).
 
-Cost and technical parameters, with their sources, are in Table 2 of the paper and in `stage2/scripts/params.py` and `stage3/scripts/params3.py`.
+Cost and technical parameters, with their sources, are in Table 2 of the paper, Table S1 of its supplementary material, and in `stage2/scripts/params.py` and `stage3/scripts/params3.py`.
 
 ## Licence
 
