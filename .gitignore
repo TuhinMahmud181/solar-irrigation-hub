@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+stage*/figures/
+stage*/figures_v2/
+stage*/report/
+*.log
